@@ -6,17 +6,13 @@ import pandas as pd
 
 from sklearn.feature_extraction.text import CountVectorizer
 from sklearn.neighbors import KNeighborsClassifier
-from sklearn.metrics import (
-    accuracy_score,
-    precision_recall_fscore_support,
-    f1_score
-)
 
 # Locate the project folder
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 
 from src.data_pipeline import load_splits
+from src.evaluate import evaluate_model  # shared metrics used by every model
 
 
 # Load the keyword-masked datasets
@@ -28,29 +24,6 @@ def load_masked_splits(language):
     test = pd.read_csv(folder / f"{language}_test_masked.csv")
 
     return train, val, test
-
-
-def evaluate_model(y_true, y_pred):
-    precision, recall, f1, _ = precision_recall_fscore_support(
-        y_true,
-        y_pred,
-        average="binary",
-        pos_label=1,
-        zero_division=0
-    )
-
-    return {
-        "accuracy": accuracy_score(y_true, y_pred),
-        "precision": precision,
-        "recall": recall,
-        "f1": f1,
-        "f1_macro": f1_score(
-            y_true,
-            y_pred,
-            average="macro",
-            zero_division=0
-        )
-    }
 
 
 def run_knn(language, masked=False):
@@ -95,12 +68,7 @@ def run_knn(language, masked=False):
 
         predictions = model.predict(X_val)
 
-        macro_f1 = f1_score(
-            val["label"],
-            predictions,
-            average="macro",
-            zero_division=0
-        )
+        macro_f1 = evaluate_model(val["label"], predictions)["f1_macro"]
 
         print(f"K={k}: Macro-F1={macro_f1:.4f}")
 

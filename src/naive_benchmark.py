@@ -30,13 +30,13 @@ import numpy as np
 import pandas as pd
 import sklearn
 from sklearn.dummy import DummyClassifier
-from sklearn.metrics import accuracy_score, f1_score, precision_recall_fscore_support
 
 
 # Let Python find the src folder so we can use Person 1's(Sevara's) load_splits()
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT))
 from src.data_pipeline import load_splits  # noqa: E402
+from src.evaluate import evaluate_model  # shared metrics used by every model  # noqa: E402
 
 SEED = 42   # same seed as the data pipeline
 LANGUAGES = ["arabic", "chinese", "portuguese", "thai"]
@@ -48,19 +48,6 @@ def set_seeds(seed: int = SEED) -> None:
     os.environ["PYTHONHASHSEED"] = str(seed)
     random.seed(seed)
     np.random.seed(seed)
-
-
-def compute_metrics(y_true, y_pred) -> dict:
-    p, r, f1, _ = precision_recall_fscore_support(
-        y_true, y_pred, average="binary", pos_label=1, zero_division=0
-    )
-    return {
-        "accuracy": accuracy_score(y_true, y_pred),
-        "precision": p,
-        "recall": r,
-        "f1": f1,
-        "f1_macro": f1_score(y_true, y_pred, average="macro", zero_division=0),  # average of both classes
-    }
 
 
 def main() -> None:
@@ -93,7 +80,7 @@ def main() -> None:
                 "language": lang.capitalize(),
                 "split": split_name,
                 "n": len(df),
-                **compute_metrics(df["label"], y_pred),
+                **evaluate_model(df["label"], y_pred),
             })
 
             # Keep each post's prediction for Person 4(I think Firdous)
