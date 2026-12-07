@@ -1260,7 +1260,7 @@ KNN (CountVectorizer),Chinese,original,val,zh_val_00010,0,1
 KNN (CountVectorizer),Chinese,original,val,zh_val_00011,0,0
 KNN (CountVectorizer),Chinese,original,val,zh_val_00012,0,1
 KNN (CountVectorizer),Chinese,original,val,zh_val_00013,0,0
-KNN (CountVectorizer),Chinese,original,val,zh_val_00014,0,0
+KNN (CountVectorizer),Chinese,original,val,zh_val_00014,0,1
 KNN (CountVectorizer),Chinese,original,val,zh_val_00015,0,0
 KNN (CountVectorizer),Chinese,original,val,zh_val_00016,0,1
 KNN (CountVectorizer),Chinese,original,val,zh_val_00017,0,1
@@ -1900,7 +1900,7 @@ KNN (CountVectorizer),Chinese,masked,val,zh_val_00010,0,1
 KNN (CountVectorizer),Chinese,masked,val,zh_val_00011,0,0
 KNN (CountVectorizer),Chinese,masked,val,zh_val_00012,0,1
 KNN (CountVectorizer),Chinese,masked,val,zh_val_00013,0,0
-KNN (CountVectorizer),Chinese,masked,val,zh_val_00014,0,0
+KNN (CountVectorizer),Chinese,masked,val,zh_val_00014,0,1
 KNN (CountVectorizer),Chinese,masked,val,zh_val_00015,0,0
 KNN (CountVectorizer),Chinese,masked,val,zh_val_00016,0,1
 KNN (CountVectorizer),Chinese,masked,val,zh_val_00017,0,1

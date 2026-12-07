@@ -4,7 +4,7 @@
 | Arabic | Multinomial Naive Bayes | 6 | counts, alpha=2 | 0.941 | 0.900 [0.839–0.950] |
 | Arabic | KNN (tuned) | 28 | tfidf, k=25, distance | 0.914 | 0.850 [0.779–0.910] |
 | Arabic | Logistic Regression | 28 | tfidf, C=10, class_weight=none | 0.943 | 0.950 [0.910–0.990] |
-| Chinese | KNN (CountVectorizer) | 6 | counts, k=11, uniform | 0.666 | 0.788 [0.706–0.860] |
+| Chinese | KNN (CountVectorizer) | 6 | counts, k=11, uniform | 0.664 | 0.788 [0.706–0.860] |
 | Chinese | Multinomial Naive Bayes | 6 | counts, alpha=5 | 0.699 | 0.859 [0.795–0.920] |
 | Chinese | KNN (tuned) | 28 | tfidf, k=41, uniform | 0.711 | 0.838 [0.767–0.909] |
 | Chinese | Logistic Regression | 28 | tfidf, C=1, class_weight=none | 0.714 | 0.849 [0.777–0.910] |
