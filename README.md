@@ -9,7 +9,7 @@ We classify social media posts as **at risk** (1) or **not at risk** (0) in four
 | | |
 |---|---|
 | Python | 3.12 (also tested on 3.13) |
-| OS / hardware tested | Linux (Ubuntu), 2 CPU cores, no GPU needed |
+| OS / hardware tested | Linux (Ubuntu, 2 CPU cores) and a Windows laptop; no GPU needed |
 | Packages | pinned in `requirements.txt` (numpy 2.5.3, pandas 3.0.5, scikit-learn 1.9.1, matplotlib 3.11.2) |
  
 ```bash
@@ -19,6 +19,14 @@ cd ML-Group-45-Project
 python3.12 -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
+```
+ 
+On Windows PowerShell, if activating the environment is blocked, skip activation and call the environment's Python directly:
+ 
+```powershell
+python -m venv .venv
+.venv\Scripts\python.exe -m pip install -r requirements.txt
+.venv\Scripts\python.exe src/run_all_models.py --rebuild-data
 ```
  
 ## 3. Data Setup
@@ -48,7 +56,7 @@ python src/run_all_models.py --rebuild-data
  
 - **What it does:** rebuilds `data/processed/`, trains and tunes all five models, re-scores every model's test predictions with the shared evaluation code (`src/evaluate.py`, 2,000-sample stratified bootstrap 95% CIs), writes the main table and figure, runs the error analysis, ablations and seed-variance experiment, and finally checks the regenerated main table against the reported numbers (`src/check_reproduction.py`).
 - **Random seeds:** fixed at 42 everywhere (data splits, Chinese down-sampling, Logistic Regression, bootstrap). The seed-variance experiment uses seeds 42–46.
-- **Expected runtime:** about 6–7 minutes on a 2-core CPU. The slowest step is `verify_evaluation` (bootstrap CIs, ~3.5 min).
+- **Expected runtime:** about 7–15 minutes on a standard CPU (about 6.5 minutes on a 2-core Linux machine and about 14 minutes on a Windows laptop). The slowest step is `verify_evaluation` (bootstrap CIs).
 - **Faster options:** `python src/run_all_models.py --skip-analysis` (models + main table/figure only), or `--only main_results check_reproduction` to redraw the table and figure from the saved predictions in a few seconds.
  
 | Output | Path |
@@ -110,4 +118,3 @@ results/, figures/           all generated tables and figures
 reproducibility/             reported main results used by the final check
 DATA_VERIFICATION.md, RESULTS_VERIFICATION.md, EXPERIMENT_LOG_PERSON*.md   Milestone 6 verification logs
 ```
- 
